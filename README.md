@@ -2,6 +2,8 @@
 
 Recursos digitales para la aventura de rol *La Última Brasa*, ambientada en Asteria. Los jugadores pueden abrir cada dispositivo directamente desde un navegador de ordenador, móvil o tablet.
 
+> :warning: **Aviso**: Este README podría contener spoilers de la campaña. Sigue leyendo bajo tu propia responsabilidad.
+
 ## Contenido
 
 | Archivo | Función |
@@ -11,7 +13,6 @@ Recursos digitales para la aventura de rol *La Última Brasa*, ambientada en Ast
 | `Veyra_Camara_de_las_Resonancias.html` | Cámara de Veyra: cinco diapasones y dos fragmentos sonoros. |
 | `Estacion_de_Transporte.html` | Estación universal: cinco diapasones, nueve posiciones y un portal. |
 | `config.json` | Configuración central de las dos cámaras y de los destinos de la estación. |
-| `.nojekyll` | Indica a GitHub Pages que publique los archivos directamente, sin procesarlos con Jekyll. |
 
 Los recursos no necesitan librerías externas, cuentas de jugador, un servidor propio ni base de datos. Cada navegador ejecuta su propia partida: la configuración inicial es compartida, pero los movimientos, las notas pulsadas y el progreso no se sincronizan entre dispositivos. El sonido requiere una primera interacción con la página.
 
