@@ -1,5 +1,10 @@
 {
   "schemaVersion": 1,
+  "inicio": {
+  "veyra": true,
+  "arken": false,
+  "transporte": false
+  },
   "arken": {
     "mode": "visual",
     "speed": 680,
