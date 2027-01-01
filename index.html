@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Última Brasa</title>
+
 <style>
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101b1e;color:#f2e9d8}
 *{box-sizing:border-box}
@@ -13,10 +14,131 @@ h1{font:400 clamp(2rem,7vw,3rem)/1.15 Georgia,serif;text-align:center;margin:0 0
 nav{display:grid;gap:12px}
 a{display:block;color:#f2e9d8;text-decoration:none;border:1px solid #806c4c;border-radius:6px;padding:15px 18px;background:#233235}
 a:hover,a:focus-visible{outline:2px solid #e4c78c;background:#344447}
+[hidden] {
+    display: none !important;
+}
+
+#inicio-status {
+    margin: 0;
+    text-align: center;
+    color: #b8c5c0;
+    font-size: .95rem;
+}
 </style>
 </head>
-<body><main><h1>La Última Brasa</h1><nav aria-label="Recursos interactivos">
-<a href="Veyra_Camara_de_las_Resonancias.html">Cámara de las Resonancias · Veyra</a>
-<a href="Arken_Camara_de_las_Resonancias.html">Cámara de las Resonancias · Arken</a>
-<a href="Estacion_de_Transporte.html">Estación de Transporte</a>
-</nav></main></body></html>
+<body>
+  <body>
+    <main>
+        <h1>La Última Brasa</h1>
+        <p id="inicio-status" role="status" aria-live="polite">
+            Cargando recursos…
+        </p>
+        <nav id="recursos" aria-label="Recursos interactivos" hidden></nav>
+    </main>
+
+    <script>
+        'use strict';
+
+        const recursos = [
+            {
+                id: 'veyra',
+                label: 'Cámara de las Resonancias · Veyra',
+                href: 'Veyra_Camara_de_las_Resonancias.html'
+            },
+            {
+                id: 'arken',
+                label: 'Cámara de las Resonancias · Arken',
+                href: 'Arken_Camara_de_las_Resonancias.html'
+            },
+            {
+                id: 'transporte',
+                label: 'Estación de Transporte',
+                href: 'Estacion_de_Transporte.html'
+            }
+        ];
+
+        const nav = document.getElementById('recursos');
+        const status = document.getElementById('inicio-status');
+
+        function renderInicio(inicio) {
+            if (
+                !inicio ||
+                typeof inicio !== 'object' ||
+                Array.isArray(inicio) ||
+                !recursos.every(r => typeof inicio[r.id] === 'boolean')
+            ) {
+                throw new Error('Configuración de inicio incorrecta.');
+            }
+
+            nav.replaceChildren();
+
+            for (const recurso of recursos) {
+                if (!inicio[recurso.id]) continue;
+
+                const enlace = document.createElement('a');
+                enlace.href = recurso.href;
+                enlace.textContent = recurso.label;
+                nav.appendChild(enlace);
+            }
+
+            nav.hidden = nav.children.length === 0;
+            status.hidden = !nav.hidden;
+
+            if (nav.hidden) {
+                status.textContent =
+                    'No hay recursos disponibles en este momento.';
+            }
+        }
+
+        async function initInicio() {
+            if (
+                location.protocol !== 'http:' &&
+                location.protocol !== 'https:'
+            ) {
+                renderInicio({
+                    veyra: true,
+                    arken: true,
+                    transporte: true
+                });
+                return;
+            }
+
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 8000);
+
+            try {
+                const url = new URL('config.json', location.href);
+                url.searchParams.set('_', Date.now().toString());
+
+                const response = await fetch(url, {
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+
+                const config = await response.json();
+
+                if (!config || config.schemaVersion !== 1) {
+                    throw new Error('Configuración incompatible.');
+                }
+
+                renderInicio(config.inicio);
+
+            } catch (error) {
+                console.error(error);
+                nav.hidden = true;
+                status.hidden = false;
+                status.textContent =
+                    'No se pudieron cargar los recursos. Recarga la página para reintentar.';
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        initInicio();
+    </script>
+</body>
+</body></html>
