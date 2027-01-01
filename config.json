@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "arken": {
+    "mode": "visual",
+    "speed": 680,
+    "generation": "melody",
+    "lengths": [3, 5, 7],
+    "fixed": null,
+    "allowReplay": true,
+    "finaleEnabled": true,
+    "resetId": "sesion-1"
+  },
+  "veyra": {
+    "mode": "visual",
+    "speed": 680,
+    "generation": "melody",
+    "lengths": [3, 4],
+    "fixed": null,
+    "allowReplay": true,
+    "finaleEnabled": true,
+    "resetId": "sesion-1"
+  },
+  "transporte": {
+    "available": {
+      "arken": false,
+      "veyra": true
+    }
+  }
+}
